@@ -301,18 +301,21 @@ const IS_EMBED = document.documentElement.classList.contains('embed');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const S = {
-  colour: '#d8ff43', bg: '#0a0a0b', hot: 0.6,
-  count: 2, wob: 0.22, sharp: 55, soft: 5.5, fold: 0.55, back: 0.35, seed: 0,
-  gain: 2.2, rim: 1.4, glow: 0.5,
+  colour: '#e48256', bg: '#0a0a0b', hot: 0.46,
+  count: 4, wob: 0.27, sharp: 102, soft: 7.3, fold: 0.78, back: 0.11, seed: 5.34,
+  gain: 1.75, rim: 1.55, glow: 0.35,
   speed: 1, size: 0.28, tilt: 0.6, state: 'Idle', render: 1,
 };
+/* the two-ribbon look the other presets are built from */
+const BASE = { ...S, colour: '#d8ff43', hot: 0.6, count: 2, wob: 0.22, sharp: 55, soft: 5.5, fold: 0.55, back: 0.35, seed: 0, gain: 2.2, rim: 1.4, glow: 0.5 };
 const PRESETS = {
-  'Lime':   { ...S },
-  'Cobalt': { ...S, colour: '#1a4dff', gain: 2.4, hot: 0.7 },
-  'Ember':  { ...S, colour: '#ff540a', count: 3, wob: 0.3, soft: 4.2, seed: 1.9, hot: 0.5 },
-  'Pearl':  { ...S, colour: '#e6ebf2', count: 4, wob: 0.16, sharp: 80, soft: 7.5, fold: 0.4, back: 0.5, gain: 1.6, rim: 1.1, glow: 0.35, hot: 0.3, seed: 3.4 },
-  'Violet': { ...S, colour: '#a098fd', count: 5, wob: 0.34, sharp: 38, soft: 3.4, fold: 0.7, back: 0.6, gain: 1.5, glow: 0.6, seed: 5.1 },
-  'Wire':   { ...S, colour: '#86f3c3', count: 5, wob: 0.4, sharp: 110, soft: 13, fold: 0.9, back: 0.9, gain: 3, rim: 0.6, glow: 0.25, hot: 1, seed: 0.8 },
+  'Copper': { ...S },
+  'Lime':   { ...BASE },
+  'Cobalt': { ...BASE, colour: '#1a4dff', gain: 2.4, hot: 0.7 },
+  'Ember':  { ...BASE, colour: '#ff540a', count: 3, wob: 0.3, soft: 4.2, seed: 1.9, hot: 0.5 },
+  'Pearl':  { ...BASE, colour: '#e6ebf2', count: 4, wob: 0.16, sharp: 80, soft: 7.5, fold: 0.4, back: 0.5, gain: 1.6, rim: 1.1, glow: 0.35, hot: 0.3, seed: 3.4 },
+  'Violet': { ...BASE, colour: '#a098fd', count: 5, wob: 0.34, sharp: 38, soft: 3.4, fold: 0.7, back: 0.6, gain: 1.5, glow: 0.6, seed: 5.1 },
+  'Wire':   { ...BASE, colour: '#86f3c3', count: 5, wob: 0.4, sharp: 110, soft: 13, fold: 0.9, back: 0.9, gain: 3, rim: 0.6, glow: 0.25, hot: 1, seed: 0.8 },
 };
 /* what each state does to the orb; values ease towards the active one */
 const STATES = {
@@ -463,7 +466,7 @@ function group(title, items, open = true) {
   det.append(sum, grp);
   groupsEl.appendChild(det);
 }
-const SW = ['#d8ff43', '#1a4dff', '#4e99fb', '#86f3c3', '#a098fd', '#ff540a', '#ffb58f', '#e6ebf2'];
+const SW = ['#e48256', '#d8ff43', '#1a4dff', '#4e99fb', '#86f3c3', '#a098fd', '#ff540a', '#ffb58f', '#e6ebf2'];
 function swatches(key){
   const row = document.createElement('div'); row.className = 'swatches';
   SW.forEach(c => {
@@ -585,7 +588,7 @@ addEventListener('keydown', e => {
 /* ============================== boot ============================== */
 const q = new URLSearchParams(location.search);
 if (!gl) showToast('WebGL is off in this browser');
-applyPreset(q.get('preset') && PRESETS[q.get('preset')] ? q.get('preset') : 'Lime');
+applyPreset(q.get('preset') && PRESETS[q.get('preset')] ? q.get('preset') : 'Copper');
 requestAnimationFrame(frame);
 
 </script>
