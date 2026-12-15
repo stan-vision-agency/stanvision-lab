@@ -388,54 +388,51 @@
    Numbers are assigned automatically below — never hardcode them.
    Cards render the experiment itself, live, in a scaled iframe. */
 const EXPERIMENTS = [
-  { slug:'silk-orb', title:'Silk Orb', date:'2026-12',
+  { slug:'karateka', num:17, title:'Karateka — Death Valley', date:'2026-12',
+    desc:'A side-view martial arts game with 3D fighters built from code, no model files. Four fighters, four arenas, training with hit zones, a best-of-three arcade run and two-player versus on one keyboard. Synthesised sound, Three.js, WebGL 2.',
+    tags:['Game','three.js','WebGL 2'] },
+  { slug:'silk-orb', num:16, title:'Silk Orb', date:'2026-12',
     desc:'A glowing sphere wrapped in ribbons of light, drawn by one fragment shader with no geometry and no libraries. Set the colour, ribbon count, wobble, edges and glow, click the orb to step through four states, press R for a new one. Six presets, transparent PNG export, copy settings.',
     tags:['WebGL','Shader','Generator'] },
-  { slug:'glass-shapes', title:'Glass Shapes', date:'2026-11',
+  { slug:'glass-shapes', num:15, title:'Glass Shapes', date:'2026-11',
     desc:'Abstract glass shapes, generated. Clear pebbles, slabs, pills, discs, petals, arches, rings and the StanVision + stacked in depth, with hairline edges, refraction, soft shadows, frost blur and depth of field. Your cursor is the lamp. Four arrangements, nine presets, shapes that morph on every change, PNG export.',
     tags:['WebGL','Glass','Generator'] },
-  { slug:'colour-field', title:'Colour Field', date:'2026-11',
+  { slug:'colour-field', num:14, title:'Colour Field', date:'2026-11',
     desc:'Two colours meeting on an angle, with bent speed streaks, sheen and grain. Set the angle, split, softness and lightness, pick shadow and light tones for each side, check contrast with a glass card on top, preview it in a website column. PNG export, copy settings.',
     tags:['WebGL','Gradient','Generator'] },
-  { slug:'iron-filings', title:'Iron Filings', date:'2026-11',
+  { slug:'iron-filings', num:13, title:'Iron Filings', date:'2026-11',
     desc:'Thousands of needles aligning to a magnetic field you drag around. Pole, dipole, vortex, or the StanVision + as the magnet, square hole included. Filing, compass and dash needles, extra drifting poles, pulse rings, brand colourways, PNG export.',
     tags:['Canvas','Field','Interactive'] },
-  { slug:'murmuration', title:'Murmuration', date:'2026-10',
-    desc:'A particle pattern builder. Compose a flock from a drifting cloud band and draggable ribbon strokes, render it as dithered pixels, rounded dots or bars in brand colourways, then fire sweeps, bursts, reveals, collapses and morphs from the panel or from a host page. PNG export, copy settings.',
-    tags:['WebGL','Pattern','Builder'] },
-  { slug:'glyphs', title:'Cool Symbols', date:'2026-10',
+  { slug:'glyphs', num:11, title:'Cool Symbols', date:'2026-10',
     desc:'5,293 Unicode glyphs in 40 categories: arrows, stars, fancy letters, shapes, box lines, emoji. Click to copy, shift-click to collect, search by name, Unicode, HTML and CSS codes for every glyph.',
     tags:['Tool','Unicode','Typography'] },
-  { slug:'medusa-plus', title:'Medusa Plus', date:'2026-10',
+  { slug:'medusa-plus', num:10, title:'Medusa Plus', date:'2026-10',
     desc:'The StanVision + as a soft-body jellyfish. A verlet membrane that breathes, pulses and swims after your cursor, trailing luminous tentacles through the hole. Four presets, randomise, copy settings.',
     tags:['WebGL','three.js','Soft body'] },
-  { slug:'glass-type', title:'Glass Type', date:'2026-09',
+  { slug:'glass-type', num:9, title:'Glass Type', date:'2026-09',
     desc:'Two lines of type behind a wall of vertical glass panes. Each pane refracts, smears and shifts the letters, a gradient glows behind the glass, and the panes drift apart as your cursor moves. Any text, five presets, PNG export.',
     tags:['WebGL','Type','Refraction'] },
-  { slug:'brand-silk', title:'Brand Silk', date:'2026-09',
+  { slug:'brand-silk', num:8, title:'Brand Silk', date:'2026-09',
     desc:'The StanVision brand pattern as a live shader. Silk folds woven from thousands of short streaks, lit by your cursor, coloured with tone ramps measured from the original artwork. Four brand colours, seed shuffle, PNG export up to 8K.',
     tags:['WebGL','Brand','Generator'] },
-  { slug:'block-grid', title:'Block Grid', date:'2026-09',
+  { slug:'block-grid', num:7, title:'Block Grid', date:'2026-09',
     desc:'A square pattern generator. Noise, shapes, the StanVision +, type or your own image, quantised into blocks that recombine. Tonal ramps or full-colour mosaic, cursor reveal, PNG export.',
     tags:['WebGL','Generator','Tool'] },
-  { slug:'glass-plus', title:'Glass Plus', date:'2026-09',
+  { slug:'glass-plus', num:5, title:'Glass Plus', date:'2026-09',
     desc:'The StanVision + as a glass object you light with the cursor. Blender render, runtime normal map, studio sheen and a lime lamp that follows the pointer. One WebGL fragment shader.',
     tags:['WebGL','Blender','Lighting'] },
-  { slug:'dotted-planet', title:'Dotted Planet', date:'2026-09',
+  { slug:'dotted-planet', num:2, title:'Dotted Planet', date:'2026-09',
     desc:'A planet built from thousands of dots. Drag to orbit, switch presets, tune density, glow and atmosphere, copy your settings.',
     tags:['WebGL','three.js','Interactive'] },
-  { slug:'air-type', title:'Air Type', date:'2026-09',
+  { slug:'air-type', num:3, title:'Air Type', date:'2026-09',
     desc:'A wordmark rasterised into a grid of squares that disperse like air around the cursor. Type your own word, tune the physics, copy your settings.',
     tags:['Canvas 2D','Typography','Interactive'] },
-  { slug:'wave-grid', title:'Wave Grid', date:'2026-09',
+  { slug:'wave-grid', num:6, title:'Wave Grid', date:'2026-09',
     desc:'A field of instanced columns that ripple outward from the cursor. Waves lift, tilt and swell the blocks; tune physics, light, colour and post, copy your settings.',
     tags:['three.js','Instancing','Interactive'] },
-  { slug:'gradient-lab', title:'Gradient Lab', date:'2026-09',
+  { slug:'gradient-lab', num:4, title:'Gradient Lab', date:'2026-09',
     desc:'Gradients that are not boring. Six GLSL types (mesh, silk, aurora, smoke, swirl, stripes), palette shuffle, cursor push, PNG export up to 4K.',
     tags:['WebGL','Shader','Tool'] },
-  { slug:'ink-field', title:'Ink Field', date:'2026-09',
-    desc:'Domain-warped noise rendered as living ink. Stir it with your cursor, tune the flow, export a frame.',
-    tags:['WebGL','Shader','Interactive'] },
 ];
 
 const ARROW = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5" stroke="currentColor" stroke-width="1.2"/></svg>';
@@ -454,7 +451,7 @@ EXPERIMENTS.forEach((e, i) => {
       <iframe src="/${e.slug}?embed" title="${e.title} live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
       <span class="badge is--dark exp__live"><i></i>Live</span>
     </div>
-    <div class="exp__meta"><span class="exp__num">${String(n - i).padStart(3,'0')}</span><span class="exp__dot"></span><span>${e.date}</span></div>
+    <div class="exp__meta"><span class="exp__num">${String(e.num).padStart(3,'0')}</span><span class="exp__dot"></span><span>${e.date}</span></div>
     <h2 class="exp__title">${e.title}</h2>
     <p class="exp__desc">${e.desc}</p>
     <div class="exp__foot">

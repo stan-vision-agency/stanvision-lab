@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8><base href="/karateka/"><title>Karateka — Death Valley</title><meta name="description" content="A 3D arcade fighter with four fighters, four arenas, training, local versus and a solo arcade campaign."><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no">
+
+<link rel="stylesheet" href="./src/game.css">
+<main id=stage><div id=speedPanel aria-label="Combat speed"><button id=slower title="Slower (minus key)" aria-label="Slower">−</button><output id=pace>Speed 1×</output><button id=faster title="Faster (plus key)" aria-label="Faster">+</button></div><div id=canvasWrap><div id=back></div><canvas id=world></canvas></div><div id=shade></div>
+<div id=hud hidden><section><div class="face badge" id=badgeA></div><b id=p1>Ren</b> <b id=dotsA></b><i><em id=life></em></i><i class=focus><em id=bar></em></i><i class=run><em id=run1></em></i><div id=meter></div><div class=pad id=guide aria-label="Player 1 keys"><div><kbd id=kj>Q</kbd><kbd id=kspace>W</kbd><kbd id=kk>E</kbd><kbd id=ku>A</kbd><kbd id=kl>S</kbd><kbd id=ki>D</kbd><kbd id=kx>X</kbd><kbd id=kf>Space</kbd></div><div><kbd id=kw>↑</kbd><kbd id=ka>←</kbd><kbd id=ks>↓</kbd><kbd id=kd>→</kbd></div></div><div class=feedback><div id=tech></div><div id=count></div></div></section><div><strong id=timer>60</strong><button id=pause aria-label="Pause" title="Pause"><span id=kesc>Esc</span></button> <button id=guideBtn aria-label="Move list" title="Move list">M</button> <button id=audioBtn>Sound</button></div><section><div class="face badge" id=badgeB></div><b id=dotsB></b> <b id=rival>The Keeper</b><i><em id=enemy></em></i><div id=p2HUD hidden><i class=focus><em id=p2bar></em></i><i class=run><em id=run2></em></i><div id=p2meter></div><div class=pad id=sideB hidden aria-label="Player 2 keys"><div><kbd id=p2R>R</kbd><kbd id=p2T>T</kbd><kbd id=p2Y>Y</kbd><kbd id=p2F>F</kbd><kbd id=p2G>G</kbd><kbd id=p2H>H</kbd><kbd id=p2B>B</kbd><kbd id=p2N>N</kbd></div><div><kbd id=p2I>I</kbd><kbd id=p2J>J</kbd><kbd id=p2K>K</kbd><kbd id=p2L>L</kbd></div></div><div id=p2count></div></div></section></div>
+<div id=area hidden></div><div id=cue></div><div id=touch hidden><div><button data-k=a>◀</button> <button data-k=d>▶</button> <button data-k=w>↑</button> <button data-k=s>↓</button></div><div><button data-k=" ">Run</button> <button data-k=x>Art</button> <button data-k=f id=throwBtn>Throw</button> <button data-k=l>Guard</button> <button data-k=j>Jab</button> <button data-k=k>Kick</button> <button data-k=u>Low J</button> <button data-k=i>Low K</button></div></div>
+<div id=frameInfo hidden></div><div id=practice hidden><button id=dummy></button><button id=refresh>R · Reset</button><button id=zonesBtn>T · Zones</button><div id=trainMaps role=group aria-label="Change arena"><b>V</b><button class="scene30" id="trainMap0" aria-label="Vermilion Bridge" title="Vermilion Bridge" style="--art:var(--arena0)"></button><button class="scene30" id="trainMap1" aria-label="Bamboo Pass" title="Bamboo Pass" style="--art:var(--arena1)"></button><button class="scene30" id="trainMap2" aria-label="Moon Gate" title="Moon Gate" style="--art:var(--arena2)"></button><button class="scene30" id="trainMap3" aria-label="Death Valley" title="Death Valley" style="--art:var(--arena3)"></button></div><span id=trace></span><span id=best></span></div><div id=menu><div id=selectArt hidden><div class="face heroFace" id=faceA></div><div class="face heroFace" id=faceB></div></div>
+<div><small id=chapter></small><h1 id=title>Karateka</h1><div id=subtitle35>Death Valley</div></div>
+<div id=pickers>
+<div id=modes><button id=Training>Training</button><button id=Arcade>Arcade</button><button id=Versus>Versus</button></div>
+<div id=selectHint></div>
+<div id=roster>
+<button id=card0 class=face aria-label="Ren"><b id=token0></b></button>
+<button id=card1 class=face aria-label="The Keeper"><b id=token1></b></button>
+<button id=card2 class=face aria-label="The Swift"><b id=token2></b></button>
+<button id=card3 class=face aria-label="Master En"><b id=token3></b></button>
+</div>
+<div id=choices>
+<div class=identity><small>PLAYER 1</small><button id=one></button><span id=role></span><span class=art34 id=artA></span></div>
+<div class=identity id=opSelect><small id=opLabel></small><button id=two></button><span id=role2></span><span class=art34 id=artB></span></div>
+</div>
+<div id=arenaName35></div><div id=arenaRow role=group aria-label="Arena"><button class="scene30" id="arena0" aria-label="Vermilion Bridge" title="Vermilion Bridge" style="--art:var(--arena0)"></button><button class="scene30" id="arena1" aria-label="Bamboo Pass" title="Bamboo Pass" style="--art:var(--arena1)"></button><button class="scene30" id="arena2" aria-label="Moon Gate" title="Moon Gate" style="--art:var(--arena2)"></button><button class="scene30" id="arena3" aria-label="Death Valley" title="Death Valley" style="--art:var(--arena3)"></button></div>
+</div>
+<div><p id=note></p><button id=start>Start fight ▸</button><button id=restart hidden>New run</button><button id=home>Fighter select</button></div></div><div id=manual hidden><header><span id=manualHeading></span>Move list<button id=mapSwitch></button><button id=dismiss>Close · M</button></header><p id=skill34></p><p id=tips></p><div id=catalog></div><div id=strings></div><p id=instructions></p></div>
+</main>
+
+<div id="startup" role="status">Loading Karateka…</div>
+<script type="module" src="./src/game.js"></script>
+</html>
